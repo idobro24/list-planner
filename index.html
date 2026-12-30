@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f4ed">
+<title>Лист — твой день</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="planner-v2.css"><script src="planner-v2.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="#" aria-label="Лист, главная"><span class="logo">❧</span><span>лист<span class="dot">.</span><small>личное пространство</small></span></a><button id="settings" class="round" aria-label="Настройки и резервная копия" title="Настройки">⚙</button></header>
+<main>
+<div class="intro"><p class="eyebrow">В СВОЁМ ТЕМПЕ</p><h1 id="greeting">Твой день.</h1><p id="subheading">Небольшие шаги тоже ведут вперёд.</p></div>
+<nav class="tabs" aria-label="Разделы"><button data-tab="tasks" aria-selected="true">План</button><button data-tab="shopping" aria-selected="false">Покупки</button><button data-tab="expenses" aria-selected="false">Расходы</button></nav>
+<section id="tasks" class="pane">
+<div class="calendar card"><div class="date-row"><button id="prev" class="round" aria-label="Предыдущая дата">‹</button><div><p class="eyebrow" id="monthLabel"></p><h2 id="dayLabel"></h2></div><button id="next" class="round" aria-label="Следующая дата">›</button></div><div id="weekStrip" class="week"></div><div class="calendar-foot"><button class="quiet" id="today">Сегодня</button><label class="date-picker btn-text">Выбрать дату <input type="date" id="datePicker" aria-label="Выбрать дату"></label></div></div>
+<div class="progress card"><div><span id="progressText">На сегодня пока ничего нет</span><small id="progressSub"></small></div><div class="ring" id="ring"><span id="progressNumber">0%</span></div></div>
+<form id="taskForm" class="quick card"><label for="taskText" class="sr">Новое дело</label><input id="taskText" maxlength="160" placeholder="Что хочется сделать?" required><button class="add" aria-label="Добавить дело">+</button></form>
+<div class="sectiontitle"><h2>Дела <span id="pendingCount" class="count"></span></h2><button class="quiet" id="bulkMove">Перенести незавершённые</button></div>
+<div id="taskList" class="stack"></div>
+<div id="completedWrap" hidden><div class="sectiontitle"><h2>Выполнено <span class="count" id="completedCount"></span></h2></div><div id="completedList" class="stack"></div></div>
+<div class="sectiontitle"><h2>Другие даты</h2><button class="quiet" id="historyToggle" aria-expanded="false">Показать</button></div><div id="historyList" class="stack" hidden></div>
+</section>
+<section id="shopping" class="pane" hidden>
+<div class="card note"><p class="eyebrow">ПОКУПКИ</p><h2>Не забыть в магазине.</h2><p>Отмечай купленное. Если знаешь цену, запиши расход сразу или позже.</p></div>
+<form id="shoppingForm" class="quick card"><label for="shoppingText" class="sr">Что купить</label><input id="shoppingText" required maxlength="160" placeholder="Например, яблоки"><button class="add" aria-label="Добавить покупку">+</button></form>
+<div class="sectiontitle"><h2>Нужно купить <span class="count" id="shopPending"></span></h2><button class="quiet" id="copyShop">Скопировать список</button></div><div id="shoppingList" class="stack"></div>
+<div id="boughtWrap" hidden><div class="sectiontitle"><h2>Куплено <span class="count" id="boughtCount"></span></h2><button class="quiet" id="clearBought">Очистить</button></div><div id="boughtList" class="stack"></div></div>
+</section>
+<section id="expenses" class="pane" hidden>
+<div class="card note"><p class="eyebrow">ЛИЧНЫЙ БЮДЖЕТ</p><h2>Куда уходят деньги.</h2><p>Записывай фактические расходы. Суммы в разных валютах считаются отдельно.</p></div>
+<div class="sectiontitle"><h2>Итоги</h2><button class="quiet" id="expenseToday">На сегодня</button></div>
+<div class="card expense-date"><label>Дата отчёта <input type="date" id="expenseDate"></label></div>
+<div class="summary-grid" id="totals"></div>
+<button class="primary wide" id="addExpense">+ Записать расход</button>
+<div class="sectiontitle"><h2>История расходов</h2><button class="quiet" id="copyReport">Скопировать отчёт</button></div>
+<div id="expenseList" class="stack"></div>
+</section>
+<footer>Меньше суеты. Больше жизни. <span>♡</span><br><small>Данные хранятся в этом браузере. Для резервной копии открой настройки.</small></footer>
+</main>
+<dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><h2 id="modalTitle"></h2><button type="button" class="round" id="modalClose" aria-label="Закрыть">×</button></div><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
